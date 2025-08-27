@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilo.css">
+    <title>Jogo de Adivinhar Tags</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100vh;
+            background-color: #07b538;
+            text-align: center;
+        }
+        .container {
+            background-color: #f4f0f0;
+            padding: 20px 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
+        }
+        h1 {
+            color: #323030;
+        }
+        p {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            padding: 10px;
+            font-size: 1em;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 250px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            background-color: #007BFF;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            margin-left: 10px;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #feedback {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        .correct {
+            color: green;
+        }
+        .incorrect {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Adivinhe a Tag ou Palavra-chave!</h1>
+        <p id="question"></p>
+        <input type="text" id="answerInput" placeholder="Sua resposta...">
+        <button onclick="checkAnswer()">Enviar</button>
+        <p id="feedback"></p>
+    </div>
+
+    <script>
+        const questions = [
+            { question: "Qual é a tag HTML para criar um parágrafo?", answer: "p" },
+            { question: "Em Python, qual é a palavra-chave para definir uma função?", answer: "def" },
+            { question: "Qual é a tag HTML para criar um link?", answer: "a" },
+            { question: "Em Python, qual é a palavra-chave para loops 'para'?", answer: "for" },
+            { question: "Qual é a tag HTML para a maior fonte de título?", answer: "h1" },
+            { question: "Em Python, qual é a palavra-chave para uma condição 'senão'?", answer: "else" },
+            { question: "Qual é a tag HTML para uma lista não ordenada?", answer: "ul" },
+            { question: "Em Python, qual é a palavra-chave para imprimir algo no console?", answer: "print" }
+        ];
+
+        let currentQuestionIndex = 0;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadQuestion();
+            document.getElementById('answerInput').addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    checkAnswer();
+                }
+            });
+        });
+
+        function loadQuestion() {
+            if (currentQuestionIndex < questions.length) {
+                const q = questions[currentQuestionIndex];
+                document.getElementById('question').textContent = q.question;
+                document.getElementById('answerInput').value = '';
+                document.getElementById('feedback').textContent = '';
+            } else {
+                document.getElementById('question').textContent = "Fim de jogo! Parabéns!";
+                document.getElementById('answerInput').style.display = 'none';
+                document.querySelector('button').style.display = 'none';
+            }
+        }
+
+        function checkAnswer() {
+            const userAnswer = document.getElementById('answerInput').value.trim().toLowerCase();
+            const correctAnswer = questions[currentQuestionIndex].answer.toLowerCase();
+            const feedback = document.getElementById('feedback');
+
+            if (userAnswer === correctAnswer) {
+                feedback.textContent = "Correto! 🎉";
+                feedback.className = 'correct';
+                currentQuestionIndex++;
+                setTimeout(loadQuestion, 1500); // Carrega a próxima pergunta após 1.5 segundos
+            } else {
+                feedback.textContent = `Incorreto. A resposta correta era: ${correctAnswer}.`;
+                feedback.className = 'incorrect';
+                document.getElementById('answerInput').focus(); // Mantém o foco no campo de entrada
+            }
+        }
+    </script>
+
+</body>
+</html>
